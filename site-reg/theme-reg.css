@@ -3253,3 +3253,153 @@ footer .footer-top, footer .footer-bottom { border-color: rgba(10, 22, 43, .16);
 }
 @media (1100px < width <= 1260px) { .site-header.is-over-hero .nav:not(.mobile-open) { gap: 10px; } }
 @media (width > 1280px) { .site-header.is-over-hero .nav:not(.mobile-open) { gap: 20px; font-size: .82rem; } }
+
+/* Блок «Этапы проекта» скрыт атрибутом hidden (11.12) — перебиваем display у .section */
+.roles-flow[hidden] { display: none !important; }
+
+/* Блок «Шесть шагов», шаг 1 — регистрация на платформе (11.12).
+   По макету Figma «Саморегистрация / Форма» (6273:11574): стеклянная карточка 460px на тёмном фоне с пятнами.
+   Карточка свёрстана в размерах макета и уменьшена целиком (--fr-k), чтобы поместиться в окно-демо высотой 720px */
+.fr-screen { --fr-k: .76; background: #181c1f url(features/reg-bg.svg) center / cover no-repeat; }
+.fr-screen .fa-scroll { padding: 0; overflow: hidden; }
+.fr-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 460px;
+  margin-left: calc(50% - 230px);   /* по центру и в окне уже 460px */
+  padding-top: 0;
+  margin-top: 24px;                  /* на десктопе flow-demo.js ставит отступ для центровки по вертикали */
+  transform: scale(var(--fr-k));
+  transform-origin: 50% 0;
+}
+.fr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 20px;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+.fr-head { display: flex; flex-direction: column; gap: 12px; }
+.fr-head h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: normal; letter-spacing: -.12px; color: #fff; }
+.fr-head p, .fr-alt p, .fr-legal { margin: 0; color: rgba(255, 255, 255, .6); font-size: 14px; line-height: normal; }
+.fr-fields { display: flex; flex-direction: column; gap: 20px; }
+.fr-field {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 12px 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .1);
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.fr-label { color: rgba(255, 255, 255, .6); }
+.fr-label i { margin-left: 2px; color: #ff6674; font-style: normal; }
+.fr-value { color: #fff; }
+.fr-field.is-filled .fr-label { display: none; }
+.fr-field.is-typing .fr-value::after {          /* каретка при печати */
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: #fff;
+}
+.fr-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  color: #fff;
+  background: #07bbb2;
+  border-radius: 32px;   /* без белой обводки из макета — по просьбе 11.12 */
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform .12s, filter .12s;
+}
+.fr-submit.is-pressed { transform: scale(.97); filter: brightness(.9); }
+.fr-alt { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.fr-sber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  color: #19bdb0;
+  background: #424245;
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fr-sber img { display: block; width: 20px; height: 20px; }
+.fr-alt u, .fr-legal u { color: #07bbb2; }
+
+/* Блок «Шесть шагов»: главная личного кабинета между регистрацией (шаг 1) и формой заявки (шаг 2), 11.12.
+   По прототипу specialists/onboarding.html (состояние после регистрации) без блоков «Начните работу» и калькулятора */
+.fh-screen .fa-scroll { padding: 0 28px 40px; }
+.fh-nav { display: flex; align-items: center; gap: 24px; height: 64px; margin: 0 -28px; padding: 0 28px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.fh-links { display: flex; align-items: center; gap: 18px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.fh-links > * { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, .6); }
+.fh-links b { color: #fff; font-weight: 600; }
+.fh-links svg { width: 18px; height: 18px; }
+.fh-who { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fh-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; }
+.fh-ico svg { width: 18px; height: 18px; }
+.fh-user { display: flex; flex-direction: column; margin-left: 8px; line-height: 1.2; }
+.fh-user b { font-size: 14px; font-weight: 600; }
+.fh-user small { color: rgba(255, 255, 255, .6); font-size: 12px; }
+.fh-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 32px; }
+.fh-head p { margin: 0; color: rgba(255, 255, 255, .6); font-size: 15px; }
+.fh-head h3 { margin: 2px 0 0; font-size: 28px; line-height: 1.22; font-weight: 600; letter-spacing: -.3px; }
+.fh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .12s, filter .12s;
+}
+.fh-btn svg { width: 18px; height: 18px; flex: none; }
+.fh-btn.is-primary { height: 44px; padding: 0 22px; background: #07bbb2; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.fh-btn.is-pressed { transform: scale(.96); filter: brightness(.9); }
+.fh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  margin-top: 24px;
+  padding: 40px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 16px;
+}
+.fh-empty img { width: 160px; height: 160px; }
+.fh-empty b { margin-top: 20px; font-size: 20px; line-height: 24px; font-weight: 500; }
+.fh-empty > span:not(.fh-btn) { max-width: 230px; margin-top: 8px; color: rgba(255, 255, 255, .6); font-size: 15px; line-height: 20px; }
+.fh-empty .fh-btn { margin-top: 24px; }
+/* Шаг 1 ускорен (11.12): курсор на экране регистрации двигается быстрее, чем на остальных шагах */
+.fr-screen .fa-cursor { transition-duration: .47s, .25s; }
+/* Узкое окно (слайдер ≤ 1024px): в шапке главной только ссылки и иконки */
+@container flow-window (width < 560px) {
+  .fh-user, .fh-ico:first-child { display: none; }
+  .fh-links { gap: 14px; }
+}
